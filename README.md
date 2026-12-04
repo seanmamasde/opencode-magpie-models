@@ -5,7 +5,9 @@ provider whose models come from Magpie's `/v1/models`, so no model list has to b
 `opencode.jsonc` or kept up to date by hand.
 
 Each model gets Magpie's label, context and output limits, input types (text, image, pdf, …) and
-reasoning levels (low … max, as OpenCode variants). The list is read when OpenCode starts and again
+reasoning levels (low … max, as OpenCode variants). Newer Magpie versions give a caller with a gateway key or on
+another computer no label, so the name is then the model's own with its Magpie provider after it
+(`Claude Opus 5.5 · anthropic`), and the same model from two providers can still be told apart. The list is read when OpenCode starts and again
 every hour. If Magpie can't be reached, the last list saved in
 `$XDG_CACHE_HOME/opencode-magpie-models/<id>.json` is used.
 
@@ -19,7 +21,7 @@ OpenCode downloads it from the registry itself, so there is nothing to install b
 {
   "plugins": [
     {
-      "package": "opencode-magpie-models@0.1.1",
+      "package": "opencode-magpie-models@0.1.2",
       "options": {
         "baseURL": "https://magpie.example.com/v1",
         "keyFile": "~/.secrets/magpie-key", // file holding a Magpie gateway key

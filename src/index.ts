@@ -26,7 +26,9 @@ export function toModels(providerID: string, raws: readonly Raw[]): Model.Info[]
     const levels = raw.reasoning && strings(raw.reasoning_levels) ? [...new Set(raw.reasoning_levels.map((l) => l.toLowerCase()))] : []
     return {
       ...base,
-      name: raw.magpie_label ?? raw.display_name ?? raw.id,
+      // newer Magpie leaves magpie_label ("Claude Opus 5.5 · Claude Code") out for a keyed or remote caller, and
+      // the same model from two providers would look alike: its provider's id from the model id stands in
+      name: raw.magpie_label ?? (raw.display_name && raw.id.includes("/") ? `${raw.display_name} · ${raw.id.split("/")[0]}` : raw.display_name ?? raw.id),
       capabilities: {
         ...base.capabilities,
         // Magpie rejects images for a model it marks blind, and OpenCode only sends what is declared

@@ -20,6 +20,23 @@ test("maps Magpie's /v1/models entry to OpenCode's model shape", () => {
   ] as any)
 })
 
+test("without magpie_label, the name says the provider", () => {
+  const names = toModels("magpie", [
+    { id: "claude/claude-opus-5-5", display_name: "Claude Opus 5.5" },
+    { id: "anthropic/claude-opus-5-5", display_name: "Claude Opus 5.5" },
+    { id: "group/opus", display_name: "Opus 5.5" },
+    { id: "plain", display_name: "Plain" },
+    { id: "agy-cli/claude-opus-5-5" },
+  ]).map((m) => m.name)
+  expect(names).toEqual([
+    "Claude Opus 5.5 · claude",
+    "Claude Opus 5.5 · anthropic",
+    "Opus 5.5 · group",
+    "Plain",
+    "agy-cli/claude-opus-5-5",
+  ])
+})
+
 test("missing metadata: text only, no variants, default limits", () => {
   const [m] = toModels("magpie", [{ id: "x", reasoning_levels: ["high"], context_length: -1 }])
   expect(m.capabilities.input).toEqual(["text"])
